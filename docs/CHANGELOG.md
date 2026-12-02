@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Updated
+
+- **`Cirreum.Communications.Email.SendGrid`** — `1.0.28` → `1.0.29`. Sending an email no longer
+  throws a `NullReferenceException`, and headers, custom arguments and template data reach the
+  recipients' personalization.
+
 ## [2.0.1] - 2026-12-02
 
 ### Updated
