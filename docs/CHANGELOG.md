@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.2] - 2026-12-02
+
 ### Updated
 
 - **`Cirreum.Communications.Email.SendGrid`** — `1.0.28` → `1.0.29`. Sending an email no longer
