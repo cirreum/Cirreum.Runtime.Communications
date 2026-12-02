@@ -10,11 +10,11 @@
 
 ## Overview
 
-**Cirreum.Runtime.Communications** provides a standardized approach to integrating email and SMS services into .NET applications. It offers provider-agnostic abstractions with built-in support for multiple providers: SendGrid and Azure Email Service for email, and Twilio and Azure SMS Service for SMS, including health checks, bulk operations, and Azure Key Vault integration.
+**Cirreum.Runtime.Communications** provides a standardized approach to integrating email and SMS services into .NET applications. It offers provider-agnostic abstractions with built-in support for SendGrid for email and Twilio for SMS, including health checks, bulk operations, and Azure Key Vault integration.
 
 ## Features
 
-- **Multi-provider support** - SendGrid and Azure Email Service for email, Twilio and Azure SMS Service for SMS
+- **Provider support** - SendGrid for email, Twilio for SMS
 - **Named instances** - Configure multiple instances of the same provider
 - **Health checks** - Built-in health check support with caching
 - **Bulk operations** - Efficient batch processing for mass communications
@@ -22,21 +22,18 @@
 - **Sandbox mode** - Safe testing in development environments
 - **Retry policies** - Configurable retry logic for resilience
 
-## Choosing a Provider
+## Providers
 
-### Email Providers
-- **SendGrid** - Best for high-volume transactional emails, marketing campaigns, and detailed analytics
-- **Email.Azure** - Ideal when already using Azure services, provides native Azure integration and compliance
+### Email
+- **SendGrid** - High-volume transactional emails, marketing campaigns, and detailed analytics
 
-### SMS Providers
-- **Twilio** - Industry leader with global reach, programmable messaging, and extensive features
-- **Sms.Azure** - Perfect for Azure-centric applications, integrated billing, and compliance requirements
+### SMS
+- **Twilio** - Global reach, programmable messaging, and extensive features
 
 ## Prerequisites
 
 The package includes the following provider SDKs:
 - SendGrid SDK (for SendGrid email)
-- Azure Communication Services SDK (for Email.Azure and Sms.Azure)
 - Twilio SDK (for Twilio SMS)
 
 ## Getting Started
@@ -111,23 +108,6 @@ Add to your `appsettings.json`:
             }
           }
         },
-        "Email.Azure": {
-          "Instances": {
-            "default": {
-              "Name": "azure-email-connection",
-              "MaxRetries": 3
-            }
-          }
-        },
-        "Sms.Azure": {
-          "Instances": {
-            "default": {
-              "Name": "azure-sms-connection",
-              "From": "+1234567890",
-              "MaxRetries": 3
-            }
-          }
-        },
         "Twilio": {
           "Instances": {
             "default": {
@@ -151,8 +131,6 @@ For development, add connection strings to your configuration:
 {
   "ConnectionStrings": {
     "sendgrid-api-key": "SG.actual-api-key-here",
-    "azure-email-connection": "endpoint=https://your-resource.communication.azure.com/;accesskey=your-key",
-    "azure-sms-connection": "endpoint=https://your-resource.communication.azure.com/;accesskey=your-key",
     "twilio-connection": "AccountSid=AC...;AuthToken=your-auth-token"
   }
 }
@@ -188,22 +166,11 @@ Key Vault secret values (stored as JSON strings):
   "ConnectionString": "SG.actual-api-key-here"
 }
 
-// Key Vault secret name: ConnectionStrings--azure-email-connection
-{
-  "ConnectionString": "endpoint=https://your-resource.communication.azure.com/;accesskey=your-key"
-}
-
 // Key Vault secret name: ConnectionStrings--twilio-connection
 {
   "ConnectionString": "AccountSid=AC...;AuthToken=your-auth-token",
   "From": "+1234567890",
   "ServiceId": "IS..."  // Optional
-}
-
-// Key Vault secret name: ConnectionStrings--azure-sms-connection
-{
-  "ConnectionString": "endpoint=https://your-resource.communication.azure.com/;accesskey=your-key",
-  "From": "+1234567890"
 }
 ```
 

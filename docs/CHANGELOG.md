@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-02
+
+### Removed
+
+- **The Azure Communication Services providers are no longer registered.** `AddEmailServices()`
+  registers SendGrid only and `AddSmsServices()` registers Twilio only. The package no longer
+  references `Cirreum.Communications.Email.Azure` or `Cirreum.Communications.Sms.Azure`.
+  Microsoft is retiring Azure Communication Services email and SMS on September 30, 2028.
+
+### Breaking
+
+- **`Email.Azure` and `Sms.Azure` configuration sections are no longer read.** Instances
+  configured under `Cirreum:Communications:Providers:Email.Azure` or `...:Sms.Azure` are not
+  registered, and no warning is logged for them. An `IEmailService` or `ISmsService` that was
+  supplied by one of those instances is no longer resolvable. See
+  [MIGRATION-v2.md](MIGRATION-v2.md).
+- **`EmailResult.CirreumelationId` is now `EmailResult.CorrelationId`**, through
+  `Cirreum.Communications.Email` 1.0.114.
+
+### Updated
+
+- Updated `Cirreum.Communications.Email.SendGrid` to 1.0.28.
+
 ## [1.0.33] - 2026-11-29
 
 ### Updated

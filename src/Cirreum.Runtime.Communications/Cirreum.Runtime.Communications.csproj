@@ -6,10 +6,8 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Cirreum.Communications.Sms.Azure" Version="1.1.6" />
 		<PackageReference Include="Cirreum.Communications.Sms.Twilio" Version="1.0.38" />
-		<PackageReference Include="Cirreum.Communications.Email.SendGrid" Version="1.0.27" />
-		<PackageReference Include="Cirreum.Communications.Email.Azure" Version="1.1.5" />
+		<PackageReference Include="Cirreum.Communications.Email.SendGrid" Version="1.0.28" />
 		<PackageReference Include="Cirreum.Runtime.ServiceProvider" Version="1.0.26" />
 	</ItemGroup>
 	

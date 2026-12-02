@@ -6,9 +6,7 @@
 - [Complete Configuration Example](#complete-configuration-example)
 - [Provider Configuration](#provider-configuration)
   - [SendGrid](#sendgrid-configuration)
-  - [Email.Azure](#emailazure-configuration)
   - [Twilio](#twilio-configuration)
-  - [Sms.Azure](#smsazure-configuration)
 - [Multiple Instances](#multiple-instances)
 - [Environment-Specific Configurations](#environment-specific-configurations)
 - [Security Best Practices](#security-best-practices)
@@ -74,26 +72,6 @@
             }
           }
         },
-        "Email.Azure": {
-          "Tracing": true,
-          "Instances": {
-            "default": {
-              "Name": "azure-email-connection",
-              "MaxRetries": 3,
-              "BulkOptions": {
-                "MaxBatchSize": 100,
-                "MaxConcurrency": 4
-              },
-              "HealthChecks": true,
-              "HealthOptions": {
-                "IncludeInReadinessCheck": true,
-                "TestEmailAddress": "test@example.com",
-                "TestApiConnectivity": true,
-                "CachedResultTimeout": "00:05:00"
-              }
-            }
-          }
-        },
         "Twilio": {
           "Tracing": true,
           "Instances": {
@@ -111,26 +89,6 @@
                 "PhoneNumber": "+14807932935",
                 "TestSending": true,
                 "CachedResultTimeout": "06:00:00"
-              }
-            }
-          }
-        },
-        "Sms.Azure": {
-          "Tracing": true,
-          "Instances": {
-            "default": {
-              "Name": "azure-sms-connection",
-              "From": "+1234567890",
-              "MaxRetries": 3,
-              "BulkOptions": {
-                "MaxConcurrency": 10
-              },
-              "HealthChecks": true,
-              "HealthOptions": {
-                "IncludeInReadinessCheck": true,
-                "PhoneNumber": "+14807932935",
-                "TestSending": false,
-                "CachedResultTimeout": "00:15:00"
               }
             }
           }
@@ -201,43 +159,6 @@
 | `TestApiConnectivity` | Test API connection during health checks |
 | `CachedResultTimeout` | Cache duration for health check results |
 
-## Email.Azure Configuration
-
-### Basic Settings
-
-| Property | Type | Required | Description |
-|----------|------|----------|-------------|
-| `Name` | string | ✅ | Key Vault secret name or connection string key |
-| `MaxRetries` | int | ✅ | Maximum retry attempts (default: 3) |
-
-### Bulk Operations
-
-```json
-{
-  "BulkOptions": {
-    "MaxBatchSize": 100,
-    "MaxConcurrency": 4
-  }
-}
-```
-
-- **MaxBatchSize**: Maximum emails per batch (Azure limit: 100)
-- **MaxConcurrency**: Parallel batch processing (recommended: 2-4)
-
-### Health Check Configuration
-
-```json
-{
-  "HealthChecks": true,
-  "HealthOptions": {
-    "IncludeInReadinessCheck": true,
-    "TestEmailAddress": "test@example.com",
-    "TestApiConnectivity": true,
-    "CachedResultTimeout": "00:05:00"
-  }
-}
-```
-
 ## Twilio Configuration
 
 ### Basic Settings
@@ -287,54 +208,6 @@
 | `TestSending` | Actually send test SMS during health checks |
 | `CachedResultTimeout` | Cache duration (default: 6 hours) |
 
-## Sms.Azure Configuration
-
-### Basic Settings
-
-| Property | Type | Required | Description |
-|----------|------|----------|-------------|
-| `Name` | string | ✅ | Key Vault secret name or connection string key |
-| `From` | string | ✅ | Default sender phone number |
-| `MaxRetries` | int | ✅ | Maximum retry attempts (default: 3) |
-
-### Special `From` Values
-
-- **Phone number**: `"+1234567890"` - Use specific number
-- **`"none"`**: Ignore Key Vault value, use only what's specified in code
-- **Empty/null**: Use value from Key Vault
-
-### Bulk Operations
-
-```json
-{
-  "BulkOptions": {
-    "MaxConcurrency": 10
-  }
-}
-```
-
-- **MaxConcurrency**: Maximum parallel SMS operations (adjust based on Azure limits)
-
-### Health Check Configuration
-
-```json
-{
-  "HealthChecks": true,
-  "HealthOptions": {
-    "IncludeInReadinessCheck": true,
-    "PhoneNumber": "+14807932935",
-    "TestSending": false,
-    "CachedResultTimeout": "00:15:00"
-  }
-}
-```
-
-| Property | Description |
-|----------|-------------|
-| `PhoneNumber` | Phone number used for test messages |
-| `TestSending` | Actually send test SMS during health checks |
-| `CachedResultTimeout` | Cache duration (default: 15 minutes) |
-
 ## Multiple Instances
 
 You can configure multiple instances of the same provider:
@@ -350,16 +223,6 @@ You can configure multiple instances of the same provider:
       "transactional": {
         "Name": "sendgrid-transactional", 
         "GlobalCategories": ["Transactional", "System"]
-      }
-    }
-  },
-  "Email.Azure": {
-    "Instances": {
-      "notifications": {
-        "Name": "azure-email-notifications"
-      },
-      "alerts": {
-        "Name": "azure-email-alerts"
       }
     }
   }
@@ -457,27 +320,12 @@ Key Vault secrets must be stored as JSON strings. Each provider expects specific
 }
 ```
 
-**Email.Azure** (Key Vault secret name: `ConnectionStrings--azure-email-connection`):
-```json
-{
-  "ConnectionString": "endpoint=https://your-resource.communication.azure.com/;accesskey=your-access-key"
-}
-```
-
 **Twilio** (Key Vault secret name: `ConnectionStrings--twilio-connection`):
 ```json
 {
   "ConnectionString": "AccountSid=AC...;AuthToken=your-auth-token",
   "From": "+1234567890",
   "ServiceId": "IS..."  // Optional, for Messaging Service
-}
-```
-
-**Sms.Azure** (Key Vault secret name: `ConnectionStrings--azure-sms-connection`):
-```json
-{
-  "ConnectionString": "endpoint=https://your-resource.communication.azure.com/;accesskey=your-access-key",
-  "From": "+1234567890"
 }
 ```
 
@@ -489,9 +337,7 @@ For local development, use connection strings:
 {
   "ConnectionStrings": {
     "sendgrid-api-key-dev": "SG.abc123...",
-    "azure-email-connection": "endpoint=https://your-resource.communication.azure.com/;accesskey=your-key",
-    "twilio-dev": "AccountSid=AC123;AuthToken=abc123;From=+1234567890",
-    "azure-sms-connection": "endpoint=https://your-resource.communication.azure.com/;accesskey=your-key"
+    "twilio-dev": "AccountSid=AC123;AuthToken=abc123;From=+1234567890"
   }
 }
 ```

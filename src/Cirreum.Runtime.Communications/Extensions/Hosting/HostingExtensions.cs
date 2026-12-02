@@ -34,12 +34,7 @@ public static class HostingExtensions {
 				SendGridEmailRegistrar,
 				SendGridEmailSettings,
 				SendGridEmailInstanceSettings,
-				SendGridEmailHealthCheckOptions>()
-			.RegisterServiceProvider<
-				AzureEmailRegistrar,
-				AzureEmailSettings,
-				AzureEmailInstanceSettings,
-				AzureEmailHealthCheckOptions>();
+				SendGridEmailHealthCheckOptions>();
 
 		// .RegisterServiceProvider<AbcEmailRegistrar>();
 
@@ -65,12 +60,7 @@ public static class HostingExtensions {
 				TwilioSmsRegistrar,
 				TwilioSmsSettings,
 				TwilioSmsInstanceSettings,
-				TwilioSmsHealthCheckOptions>()
-			.RegisterServiceProvider<
-				AzureSmsRegistrar,
-				AzureSmsSettings,
-				AzureSmsInstanceSettings,
-				AzureSmsHealthCheckOptions>();
+				TwilioSmsHealthCheckOptions>();
 
 		// .RegisterServiceProvider<AbcSmsRegistrar>();
 
