@@ -1,4 +1,4 @@
-﻿namespace Microsoft.AspNetCore.Hosting;
+﻿namespace Cirreum.Runtime;
 
 using Cirreum.Communications.Email;
 using Cirreum.Communications.Email.Configuration;
